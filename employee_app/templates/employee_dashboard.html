@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="card p-4 shadow">
+      <h4>Welcome {{ user }}</h4>
+      <p>View and update your assigned tasks.</p>
+      <a href="/mytasks" class="btn btn-success">My Tasks</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

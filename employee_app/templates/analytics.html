@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Analytics Dashboard</h3>
+
+<div class="row mb-4">
+  <div class="col-md-4">
+    <div class="card p-3 shadow text-center">
+      <h5>Total Users</h5>
+      <h2>{{ total_users }}</h2>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card p-3 shadow text-center">
+      <h5>Total Tasks</h5>
+      <h2>{{ total_tasks }}</h2>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="card p-3 shadow">
+      <h5>Task Status</h5>
+      <canvas id="statusChart"></canvas>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card p-3 shadow">
+      <h5>Tasks Per User</h5>
+      <canvas id="userChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-4">
+  <div class="col-md-6">
+    <div class="card p-3 shadow">
+      <h5>Login Activity</h5>
+      <canvas id="loginChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const statusLabels = {{ status_data | map(attribute=0) | list | tojson }};
+const statusValues = {{ status_data | map(attribute=1) | list | tojson }};
+
+new Chart(document.getElementById("statusChart"), {
+    type: "pie",
+    data: {
+        labels: statusLabels,
+        datasets: [{
+            data: statusValues
+        }]
+    }
+});
+
+const userLabels = {{ tasks_per_user | map(attribute=0) | list | tojson }};
+const userValues = {{ tasks_per_user | map(attribute=1) | list | tojson }};
+
+new Chart(document.getElementById("userChart"), {
+    type: "bar",
+    data: {
+        labels: userLabels,
+        datasets: [{
+            data: userValues
+        }]
+    }
+});
+
+const loginLabels = {{ login_data | map(attribute=0) | list | tojson }};
+const loginValues = {{ login_data | map(attribute=1) | list | tojson }};
+
+new Chart(document.getElementById("loginChart"), {
+    type: "line",
+    data: {
+        labels: loginLabels,
+        datasets: [{
+            data: loginValues
+        }]
+    }
+});
+</script>
+
+{% endblock %}

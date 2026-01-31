@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card p-4 shadow">
+<h4>My Tasks</h4>
+
+<form method="GET" class="mb-3">
+<select name="status" class="form-select w-25 d-inline">
+<option value="">All</option>
+<option value="Pending">Pending</option>
+<option value="In Progress">In Progress</option>
+<option value="Completed">Completed</option>
+</select>
+<button class="btn btn-secondary">Filter</button>
+</form>
+
+<table class="table table-bordered table-striped">
+<tr>
+<th>Task</th>
+<th>Status</th>
+<th>Update</th>
+</tr>
+{% for t in tasks %}
+<tr>
+<td>{{ t[1] }}</td>
+<td>
+<span class="badge bg-{% if t[2]=='Completed' %}success{% elif t[2]=='In Progress' %}warning{% else %}danger{% endif %}">
+{{ t[2] }}
+</span>
+</td>
+<td>
+<form method="POST" action="/update_task/{{ t[0] }}">
+<select name="status" class="form-select d-inline w-75">
+<option>Pending</option>
+<option>In Progress</option>
+<option>Completed</option>
+</select>
+<button class="btn btn-sm btn-primary">Update</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+{% endblock %}

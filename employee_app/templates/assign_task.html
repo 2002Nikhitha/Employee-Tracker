@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card p-4 shadow mb-4">
+<h4>Assign Task</h4>
+<form method="POST" class="row g-3">
+<div class="col-md-4">
+<select class="form-select" name="employee_id">
+{% for emp in employees %}
+<option value="{{ emp[0] }}">{{ emp[1] }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div class="col-md-6">
+<input class="form-control" type="text" name="task" placeholder="Task description" required>
+</div>
+
+<div class="col-md-2">
+<button class="btn btn-primary w-100">Assign</button>
+</div>
+</form>
+</div>
+
+<div class="card p-4 shadow">
+<h4>All Tasks</h4>
+
+<form method="GET" class="mb-3">
+<select name="status" class="form-select w-25 d-inline">
+<option value="">All</option>
+<option value="Pending">Pending</option>
+<option value="In Progress">In Progress</option>
+<option value="Completed">Completed</option>
+</select>
+<button class="btn btn-secondary">Filter</button>
+</form>
+
+<table class="table table-bordered table-striped">
+<tr>
+<th>Employee</th>
+<th>Task</th>
+<th>Status</th>
+</tr>
+{% for t in tasks %}
+<tr>
+<td>{{ t[1] }}</td>
+<td>{{ t[2] }}</td>
+<td>
+<span class="badge bg-{% if t[3]=='Completed' %}success{% elif t[3]=='In Progress' %}warning{% else %}danger{% endif %}">
+{{ t[3] }}
+</span>
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+{% endblock %}
